@@ -26,26 +26,27 @@ OptoProcessor::OptoProcessor() : AnalogProcessorBase (createLayout())
     emphasis = apvts.getRawParameterValue ("emphasis");
 }
 
-// Presets d'usine. Mode : 0 = Compress, 1 = Limit. Gain 40 = niveau inchangé (6 points = 3,6 dB).
+// Presets d'usine, calculés et vérifiés par Tests/PresetTest.cpp (même niveau en sortie, réduction visée,
+// nivellement mesuré) pour des pistes qui culminent vers -6 dBFS. Mode : 0 = Compress, 1 = Limit. Gain 40 = niveau inchangé (6 points = 3,6 dB).
 const std::vector<OptoProcessor::FactoryPreset>& OptoProcessor::factoryPresets() const
 {
     static const std::vector<FactoryPreset> list {
         { "Init",        "Default",               {} },
-        { "Vocals",      "Vocal Leveling",        { { "peak", 45 }, { "gain", 46 }, { "emphasis", 20 } } },
-        { "Vocals",      "Vocal Silk",            { { "peak", 35 }, { "gain", 44 }, { "emphasis", 40 } } },
-        { "Vocals",      "Rap Vocal Forward",     { { "peak", 55 }, { "gain", 50 }, { "emphasis", 30 } } },
-        { "Vocals",      "De-Ess Leveler",        { { "peak", 45 }, { "gain", 46 }, { "emphasis", 90 } } },
-        { "Drums",       "Drum Bus Glue",         { { "peak", 30 }, { "gain", 42 } } },
-        { "Drums",       "Drum Parallel Squash",  { { "peak", 75 }, { "gain", 55 }, { "mode", 1 }, { "mix", 40 } } },
-        { "Drums",       "Kick Thump",            { { "peak", 40 }, { "gain", 45 }, { "mode", 1 } } },
-        { "Bass",        "Bass DI Smooth",        { { "peak", 50 }, { "gain", 48 } } },
-        { "Bass",        "Bass Limit",            { { "peak", 60 }, { "gain", 50 }, { "mode", 1 } } },
-        { "Instruments", "Acoustic Guitar",       { { "peak", 35 }, { "gain", 43 }, { "emphasis", 10 } } },
-        { "Instruments", "Electric Sustain",      { { "peak", 60 }, { "gain", 50 } } },
-        { "Instruments", "Piano Even",            { { "peak", 32 }, { "gain", 43 }, { "emphasis", 15 } } },
-        { "Instruments", "Strings & Pads",        { { "peak", 40 }, { "gain", 45 } } },
-        { "Instruments", "Brass Tame",            { { "peak", 50 }, { "gain", 47 }, { "mode", 1 }, { "emphasis", 30 } } },
-        { "Bus",         "Mix Bus Gentle",        { { "peak", 18 }, { "gain", 41 } } },
+        { "Vocals", "Vocal Leveling", { { "peak", 74 }, { "gain", 49 }, { "mode", 0 }, { "emphasis", 20 } } },
+        { "Vocals", "Vocal Silk", { { "peak", 64 }, { "gain", 46 }, { "mode", 0 }, { "emphasis", 40 } } },
+        { "Vocals", "Vocal Upfront", { { "peak", 76 }, { "gain", 55 }, { "mode", 1 }, { "emphasis", 30 } } },
+        { "Vocals", "De-Ess Leveler", { { "peak", 68 }, { "gain", 49 }, { "mode", 0 }, { "emphasis", 90 } } },
+        { "Vocals", "Vocal Parallel Thick", { { "peak", 92 }, { "gain", 60 }, { "mode", 1 }, { "emphasis", 20 }, { "mix", 45 } } },
+        { "Drums", "Drum Bus Glue", { { "peak", 62 }, { "gain", 47 }, { "mode", 0 }, { "emphasis", 0 } } },
+        { "Drums", "Overheads Even", { { "peak", 58 }, { "gain", 45 }, { "mode", 0 }, { "emphasis", 25 } } },
+        { "Bass", "Bass DI Smooth", { { "peak", 69 }, { "gain", 49 }, { "mode", 0 }, { "emphasis", 0 } } },
+        { "Bass", "Bass Limit", { { "peak", 71 }, { "gain", 55 }, { "mode", 1 }, { "emphasis", 0 } } },
+        { "Bass", "808 Leveler", { { "peak", 64 }, { "gain", 49 }, { "mode", 0 }, { "emphasis", 0 } } },
+        { "Instruments", "Acoustic Guitar", { { "peak", 76 }, { "gain", 49 }, { "mode", 0 }, { "emphasis", 10 } } },
+        { "Instruments", "Electric Sustain", { { "peak", 93 }, { "gain", 56 }, { "mode", 0 }, { "emphasis", 0 } } },
+        { "Instruments", "Piano Even", { { "peak", 71 }, { "gain", 47 }, { "mode", 0 }, { "emphasis", 15 } } },
+        { "Instruments", "Strings & Pads", { { "peak", 74 }, { "gain", 47 }, { "mode", 0 }, { "emphasis", 0 } } },
+        { "Bus", "Mix Bus Gentle", { { "peak", 61 }, { "gain", 43 }, { "mode", 0 }, { "emphasis", 0 } } },
     };
     return list;
 }

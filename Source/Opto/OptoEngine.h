@@ -27,7 +27,7 @@ public:
         auto coef = [this] (float seconds) { return std::exp (-dt / seconds); };
         elAtt = coef (0.002f); elRel = coef (0.012f);
         fastAtt = coef (0.010f); fastRel = coef (0.060f);
-        slowAtt = coef (0.35f);
+        slowAtt = coef (0.04f);   // la partie lente se charge vite : c'est son retour qui est lent (mémoire)
         emphCoef = std::exp (-juce::MathConstants<float>::twoPi * 1500.0f * dt);
         lfCoef = std::exp (-juce::MathConstants<float>::twoPi * 90.0f * dt);
         hfCoef = std::exp (-juce::MathConstants<float>::twoPi * juce::jmin (26000.0f, (float) fs * 0.45f) * dt);
@@ -46,7 +46,7 @@ public:
     void setParameters (float peakReduction, float gain, bool limitMode, float emphasis)
     {
         const float pr = juce::jlimit (0.0f, 100.0f, peakReduction);
-        scGain.setTargetValue (pr <= 0.0f ? 0.0f : juce::Decibels::decibelsToGain (-34.0f + pr * 0.62f) * (limitMode ? 2.2f : 1.0f));
+        scGain.setTargetValue (pr <= 0.0f ? 0.0f : juce::Decibels::decibelsToGain (-26.0f + pr * 0.56f) * (limitMode ? 2.2f : 1.0f));
         makeup.setTargetValue (juce::Decibels::decibelsToGain ((gain - 40.0f) * 0.6f));
         limit = limitMode;
         emph = emphasis * 0.01f * 3.0f;
@@ -57,7 +57,9 @@ public:
         const int n = (int) block.getNumSamples();
         const int chs = juce::jmin (numChannels, (int) block.getNumChannels());
         float* ch[2] { block.getChannelPointer (0), chs > 1 ? block.getChannelPointer (1) : nullptr };
-        const float gamma = limit ? 1.45f : 1.0f;
+        // En contre-réaction, une conductance en lumière^γ donne un ratio d'environ 1 + γ en forte compression :
+        // γ = 2 -> ~3:1 (Compress), γ = 4 -> ~5:1 (Limit).
+        const float gamma = limit ? 4.0f : 2.0f;
         float maxGr = 0;
 
         for (int i = 0; i < n; ++i)
@@ -79,7 +81,7 @@ public:
             light = (elTarget > light ? elAtt : elRel) * (light - elTarget) + elTarget;
 
             // Photorésistance : conductance proportionnelle à la lumière (plus raide en Limit).
-            const float target = 4.5f * (gamma == 1.0f ? light : std::pow (light, gamma));
+            const float target = 4.5f * std::pow (light, gamma);
             gFast = (target > gFast ? fastAtt : fastRel) * (gFast - target) + target;
             // Partie lente : se charge sous compression soutenue, relâche d'autant plus lentement
             // que la compression a duré (mémoire de la cellule).

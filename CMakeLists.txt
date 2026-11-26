@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(SwellOpto2 VERSION 0.1.0 LANGUAGES C CXX)
+project(SwellOpto2 VERSION 0.2.0 LANGUAGES C CXX)
 
 # Swell Opto 2 : compresseur analogique. Interface entièrement rendue par le code (textures procédurales,
 # ombres, verre, aiguille VU physique), aucune image bitmap ni SVG.
@@ -59,9 +59,13 @@ juce_add_console_app(SnapshotOpto2 PRODUCT_NAME "Snapshot Opto2")
 target_sources(SnapshotOpto2 PRIVATE Tools/Snapshot.cpp)
 juce_add_console_app(TestOpto2 PRODUCT_NAME "Test Opto2")
 target_sources(TestOpto2 PRIVATE Tests/AudioTest.cpp)
-foreach(tool SnapshotOpto2 TestOpto2)
+juce_add_console_app(PresetTestOpto2 PRODUCT_NAME "Preset Test Opto2")
+target_sources(PresetTestOpto2 PRIVATE Tests/PresetTest.cpp)
+foreach(tool SnapshotOpto2 TestOpto2 PresetTestOpto2)
   target_include_directories(${tool} PRIVATE "${juce_SOURCE_DIR}/modules" Source)
   target_compile_definitions(${tool} PRIVATE JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1)
   target_link_libraries(${tool} PRIVATE SwellOpto2)
 endforeach()
 add_test(NAME AudioOpto2 COMMAND TestOpto2)
+# Presets d'usine : chacun tient son cahier des charges (niveau, réduction, nivellement) sur VOX.wav et des sources synthétiques.
+add_test(NAME PresetsOpto2 COMMAND PresetTestOpto2 WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
