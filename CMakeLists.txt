@@ -69,3 +69,4 @@ endforeach()
 add_test(NAME AudioOpto2 COMMAND TestOpto2)
 # Presets d'usine : chacun tient son cahier des charges (niveau, réduction, nivellement) sur VOX.wav et des sources synthétiques.
 add_test(NAME PresetsOpto2 COMMAND PresetTestOpto2 WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+set_tests_properties(PresetsOpto2 PROPERTIES SKIP_RETURN_CODE 77)
