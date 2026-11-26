@@ -1,4 +1,4 @@
-# Swell Opto 2 0.1.0
+# Swell Opto 2 0.2.0
 
 Nivelleur optique à lampes, façade grise. Commandes : Gain, Peak Reduction, Compress / Limit, Meter GR / +10 / +4, Emphasis, Mix, Power, suréchantillonnage Off / 2x / 4x.
 

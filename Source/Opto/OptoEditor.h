@@ -19,7 +19,6 @@ private:
     Knob emphasis { Knob::Style::OptoSmall }, mix { Knob::Style::OptoSmall };
     Knob meterSelect { Knob::Style::ChickenHead };
     swell::analog::BatToggle mode, power;
-    swell::analog::PilotLamp lamp { juce::Colour (0xffe8321e) };
     swell::analog::VuMeter meter;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>> buttonAttachments;
     swell::LicenceBadge badge { juce::Colour (0x991f1e1c), juce::Colour (0xff1f1e1c), juce::Justification::centredRight };
